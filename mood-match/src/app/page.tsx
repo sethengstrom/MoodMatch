@@ -15,6 +15,7 @@ import { getDispensariesByState, getDispensaryById, type Dispensary } from "@/li
 import {
   findMatchingProducts,
   formatProductPrice,
+  productSearchUrl,
   type MatchedProduct,
 } from "@/lib/products";
 
@@ -584,6 +585,7 @@ function Results({
           ) : (
           <ul className="space-y-4">
             {matchingProducts.map((p, index) => {
+              const searchUrl = productSearchUrl(p);
               const dispensary = getDispensaryById(p.dispensaryId);
               const showDescription = index < 5 && p.description;
               return (
@@ -593,9 +595,14 @@ function Results({
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-stone-100 block">
+                      <a
+                        href={searchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-stone-100 hover:text-emerald-400 hover:underline block"
+                      >
                         {p.brand} · {p.name}
-                      </p>
+                      </a>
                       <div className="text-sm text-stone-400">
                         {p.type}
                         {" · "}
