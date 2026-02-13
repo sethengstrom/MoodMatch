@@ -15,6 +15,7 @@ import { getDispensariesByState, getDispensaryById, type Dispensary } from "@/li
 import {
   findMatchingProducts,
   formatProductPrice,
+  productImageUrl,
   productSearchUrl,
   type MatchedProduct,
 } from "@/lib/products";
@@ -591,15 +592,28 @@ function Results({
               return (
                 <li
                   key={p.id}
-                  className="rounded-xl border border-stone-700 bg-stone-900/50 p-4"
+                  className="relative rounded-xl border border-stone-700 bg-stone-900/50 p-4"
                 >
-                  <div className="flex flex-wrap items-start justify-between gap-2">
+                  <span
+                    className="absolute top-4 right-4 rounded-full bg-emerald-900/50 px-2 py-1 text-xs font-medium text-emerald-300"
+                    title="Match score"
+                  >
+                    {Math.round(p.matchScore)}% match
+                  </span>
+                  <div className="flex gap-4 pr-20">
+                    <img
+                      src={productImageUrl(p, 72)}
+                      alt=""
+                      className="h-[72px] w-[72px] shrink-0 rounded-lg object-cover"
+                      width={72}
+                      height={72}
+                    />
                     <div className="flex-1 min-w-0">
                       <a
                         href={searchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-stone-100 hover:text-emerald-400 hover:underline block"
+                        className="font-medium text-stone-100 hover:text-emerald-400 hover:underline"
                       >
                         {p.brand} · {p.name}
                       </a>
@@ -632,24 +646,14 @@ function Results({
                           </span>
                         )}
                       </div>
-                    </div>
-                    <span
-                      className="rounded-full bg-emerald-900/50 px-2 py-1 text-xs font-medium text-emerald-300 shrink-0"
-                      title="Match score"
-                    >
-                      {Math.round(p.matchScore)}% match
-                    </span>
-                  </div>
-                  <div className="mt-3 space-y-3">
-                    <div>
-                      {showDescription ? (
-                        <p className="text-sm text-stone-300 italic">
+                      {showDescription && (
+                        <p className="mt-2 text-sm text-stone-300 italic">
                           {p.description}
                         </p>
-                      ) : (
-                        <span className="text-sm text-stone-500">—</span>
                       )}
                     </div>
+                  </div>
+                  <div className="mt-3">
                     <ProductProfileBar profile={p.profile} />
                   </div>
                 </li>
