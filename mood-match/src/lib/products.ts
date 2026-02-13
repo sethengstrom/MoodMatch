@@ -27,12 +27,6 @@ export function formatProductPrice(p: Product): string {
   return `${p.price} total · $${perServing < 1 ? perServing.toFixed(2) : perServing.toFixed(1)}/${unit}`;
 }
 
-/** Build a Google search URL to help users find the product */
-export function productSearchUrl(p: Product, location = "Cleveland Heights OH"): string {
-  const query = `${p.brand} ${p.name} ${p.dispensaryName} ${location}`.trim();
-  return `https://www.google.com/search?q=${encodeURIComponent(query)}`;
-}
-
 // Products from Cleveland Heights area dispensaries (Amplify, Certified Dispensary)
 // Comprehensive edible catalog — brands: Kiva, Camino, Klutch, Certified Cultivators, Galenas
 export const DEMO_PRODUCTS: Product[] = [
